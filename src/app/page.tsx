@@ -1,38 +1,19 @@
-export default function Home() {
+import { supabase } from "@/lib/supabase";
+
+export default async function Home() {
+  const { data: heroes } = await supabase.from("heroes").select("*");
+
+  const { data: items } = await supabase.from("hero_items").select("*");
+
   return (
-    <div>
-      <h1 style={{ fontSize: 28 }}>Dashboard</h1>
+    <div style={{ padding: 20 }}>
+      <h1>NN Platform</h1>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
-          gap: 20,
-          marginTop: 20,
-        }}
-      >
-        <div style={cardStyle}>
-          <h3>🍔 Cardápios</h3>
-          <p>Gerencie seus itens</p>
-        </div>
+      <h2>Heroes</h2>
+      <pre>{JSON.stringify(heroes, null, 2)}</pre>
 
-        <div style={cardStyle}>
-          <h3>🧾 Pedidos</h3>
-          <p>Controle de pedidos</p>
-        </div>
-
-        <div style={cardStyle}>
-          <h3>⚙️ Sistema</h3>
-          <p>Configurações gerais</p>
-        </div>
-      </div>
+      <h2>Hero Items</h2>
+      <pre>{JSON.stringify(items, null, 2)}</pre>
     </div>
   );
 }
-
-const cardStyle = {
-  background: "#fff",
-  padding: 20,
-  borderRadius: 10,
-  boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-};
