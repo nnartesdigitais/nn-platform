@@ -1,5 +1,10 @@
 import "./globals.css";
-import Sidebar from "@/components/Sidebar";
+import AdminLayout from "@/components/layout/AdminLayout";
+
+export const metadata = {
+  title: "NN Platform",
+  description: "NN Artes Digitais Platform",
+};
 
 export default function RootLayout({
   children,
@@ -8,19 +13,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-br">
-      <body style={{ margin: 0, display: "flex", fontFamily: "Arial" }}>
-        <Sidebar />
-
-        <main
-          style={{
-            flex: 1,
-            padding: 24,
-            background: "#f5f5f5",
-            minHeight: "100vh",
-          }}
-        >
+      <body>
+        <AdminLayout>
           {children}
-        </main>
+        </AdminLayout>
       </body>
     </html>
   );
